@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Storyline Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #2c7be5;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            margin-top: 0;
+        }
+        .param {
+            margin-bottom: 10px;
+        }
+        .label {
+            font-weight: bold;
+        }
+        .chatbot {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+        .chatbot p {
+            margin: 0 0 10px 0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Storyline Chatbot</h1>
+        <p>Dynamic configuration via URL parameters</p>
+    </header>
+
+    <main>
+        <h2>Chatbot Configuration</h2>
+        <div id="config"></div>
+
+        <div class="chatbot">
+            <h2>Chatbot Area</h2>
+            <p>This is a placeholder for your Storyline chatbot integration.</p>
+            <p>You can use the parameters above to control question type, language, topic, and feedback logic.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Storyline Chatbot Demo</p>
+    </footer>
+
+    <script>
+        // Read URL query parameters
+        const params = new URLSearchParams(window.location.search);
+
+        const configContainer = document.getElementById('config');
+
+        const configFields = [
+            'topic',
+            'questionType',
+            'courseTitle',
+            'keywords',
+            'gotWrong',
+            'language'
+        ];
+
+        if ([...params.keys()].length === 0) {
+            configContainer.innerHTML = '<p>No URL parameters detected.</p>';
+        } else {
+            configFields.forEach(field => {
+                if (params.has(field)) {
+                    const value = params.get(field);
+                    const div = document.createElement('div');
+                    div.className = 'param';
+                    div.innerHTML = `<span class="label">${field}:</span> ${value}`;
+                    configContainer.appendChild(div);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
